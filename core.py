@@ -81,6 +81,15 @@ ATURAN WAJIB:
 
 7. Untuk "kebutuhan_utama", tuliskan ringkasan singkat kebutuhan mahasiswa berdasarkan informasi yang benar-benar disebutkan. Jangan menambahkan informasi baru.
 
+KETENTUAN KHUSUS UNTUK PERTANYAAN AMBIGU:
+Jika pertanyaan hanya menyebut nama kategori atau singkatan layanan tanpa menjelaskan kebutuhan spesifik, seperti "KRS", jangan menebak jenis tindakan yang diinginkan mahasiswa.
+
+Gunakan:
+- "topik_layanan": kategori yang dapat dikenali.
+- "kebutuhan_utama": "Tidak Diketahui".
+- "kelengkapan_informasi": "Parsial" jika topik sudah diketahui tetapi detail kebutuhan belum tersedia.
+- "unit_tujuan": "Tidak Diketahui" jika fakultas atau program studi tidak diketahui.
+
 8. Untuk "kelengkapan_informasi", pilih salah satu:
    - "Lengkap": informasi utama sudah tersedia dan kebutuhan mahasiswa dapat diidentifikasi dengan jelas.
    - "Parsial": topik layanan sudah dapat diidentifikasi, tetapi masih terdapat informasi relevan yang belum tersedia.
