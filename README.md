@@ -1,264 +1,236 @@
-# Ekstraksi Ringkasan Catatan Harian Magang / Kerja Paruh Waktu (Sprint 1)
+# Klasifikasi FAQ & Pengarahan Layanan Akademik (Sprint 1 & Sprint 2)
 
-Purwarupa logika inti (*core logic*) untuk proyek mata kuliah **Kecerdasan Buatan Praktis (MK230) — Kelompok 5 (Sprint 1)**. Sistem ini menerima catatan harian magang atau kerja paruh waktu dalam bentuk teks bebas, lalu mengekstrak informasi pentingnya menjadi JSON terstruktur menggunakan pemanggilan API LLM nyata.
+Purwarupa sistem untuk **Kecerdasan Buatan Praktis (MK230) — Kelompok 2**. Sistem menerima pertanyaan akademik mahasiswa dalam bentuk teks bebas, mengklasifikasikan topik layanan, menilai kelengkapan informasi, dan memberikan rekomendasi unit tujuan menggunakan API LLM nyata.
 
-> **Catatan Ruang Lingkup Sprint 1:** Proyek ini berfokus pada modul otak sistem (`core.py`), pengelolaan kredensial yang aman, dan pengujian terstruktur di terminal. Antarmuka web/UI (seperti Streamlit) ditunda ke Sprint 2.
+Pada Sprint 1, proyek berfokus pada pembangunan dan pengujian logika inti. Pada Sprint 2, logika inti tersebut diintegrasikan dengan antarmuka web menggunakan Streamlit.
 
----
+## Fungsi Sistem
 
-## Tujuan dan Fungsi Sistem
+Sistem menghasilkan empat atribut utama:
 
-Sistem mengekstrak teks catatan harian menjadi satu objek JSON murni dengan tepat empat atribut wajib:
+- `topik_layanan`: Kategori layanan, yaitu `KRS`, `Cuti Kuliah`, `Transkrip`, `Surat Keterangan`, `Jadwal Administrasi`, atau `Lainnya`.
+- `kebutuhan_utama`: Ringkasan kebutuhan mahasiswa.
+- `kelengkapan_informasi`: Penilaian `Lengkap`, `Parsial`, atau `Tidak Memadai`.
+- `unit_tujuan`: Rekomendasi unit layanan akademik atau `Tidak Diketahui`.
 
-- `aktivitas_utama`: Aktivitas utama yang dilakukan sesuai catatan.
-- `hambatan_ditemui`: Kendala atau hambatan yang dialami saat bekerja.
-- `rencana_berikutnya`: Rencana tindak lanjut yang tertulis di catatan.
-- `perlu_bantuan_pembimbing`: Status kebutuhan bantuan pembimbing (`"Ya"`, `"Tidak"`, atau `"Tidak Diketahui"`, dapat disertai alasan singkat yang didukung catatan).
+Sistem tidak boleh mengarang aturan, jadwal, persyaratan, maupun keputusan akademik.
 
-Jika informasi tidak tersedia atau tidak dapat disimpulkan secara aman dari catatan, atribut diisi dengan `"Tidak Diketahui"`. Sistem dilarang mengarang fakta (*hallucination*) atau menambahkan atribut di luar empat kunci wajib.
+Pemetaan unit tujuan dilakukan berdasarkan informasi fakultas atau program studi yang dapat diidentifikasi secara jelas. Jika fakultas atau program studi tidak diketahui, sistem tidak boleh menebak unit tujuan.
 
----
+Hasil pengarahan merupakan rekomendasi sistem dan tetap harus dikonfirmasi oleh petugas akademik.
 
-## Teknologi yang Digunakan
+## Fitur Sprint 2
 
-- **Python 3.10+** (direkomendasikan)
-- **`requests`** — pengiriman permintaan HTTP POST nyata ke endpoint API LLM OpenAI-compatible
-- **`python-dotenv`** — pembacaan konfigurasi lokal dari file `.env`
-- **`unittest` & `json`** (pustaka standar Python) — pengujian unit non-API, parsing, dan validasi JSON
+Antarmuka Streamlit menyediakan:
 
----
+- Kolom untuk memasukkan pertanyaan akademik.
+- Tombol contoh pertanyaan.
+- Tombol **Arahkan Layanan** untuk menjalankan klasifikasi.
+- Tampilan empat atribut hasil klasifikasi.
+- Peringatan ketika pertanyaan kosong.
+- Indikator proses saat sistem sedang menganalisis pertanyaan.
+- Penanganan kesalahan ketika proses klasifikasi gagal.
+- Tampilan hasil JSON melalui bagian yang dapat dibuka.
 
-## Struktur Repository
+Logika klasifikasi dan pemanggilan API tetap berada di `core.py`. File `app.py` hanya menangani antarmuka dan interaksi pengguna.
+
+## Struktur Proyek
 
 ```text
-Ekstraksi_AI/
-├── .env.example                       # Template variabel environment (tanpa API key asli)
-├── .gitignore                         # Daftar file/folder yang diabaikan Git (.env, .venv, dll.)
-├── KANBAN.md                          # Papan Kanban 10 kartu Sprint 1
-├── Lembar Tugas Proyek Sprint 1.pdf   # Lembar kerja resmi MK230 Sprint 1
-├── README.md                          # Dokumentasi proyek dan panduan menjalankan program
-├── SLIDE_PRESENTASI_SPRINT_1.md       # Materi presentasi Sprint 1
-├── core.py                            # Modul inti ekstraksi catatan + antarmuka CLI
-├── mulai.py                           # Peluncur otomatis 1 perintah (.venv, deps, .env -> core.py)
-├── requirements.txt                   # Daftar dependensi minimum Python
-└── tests/
-    └── test_core.py                   # Pengujian unit lokal (non-API) untuk core.py
+Klasifikasi.AI/
+│
+├── .venv/                  # Lingkungan virtual lokal
+├── tests/                  # Pengujian lokal
+│   └── test_core.py
+│
+├── .env                    # Konfigurasi API lokal, tidak di-commit
+├── .env.example            # Template konfigurasi tanpa rahasia
+├── .gitignore              # Daftar file yang tidak di-commit
+│
+├── app.py                  # Antarmuka web menggunakan Streamlit
+├── core.py                 # Logika inti klasifikasi dan API LLM
+├── mulai.py                # Bantuan menjalankan proyek Sprint 1
+│
+├── requirements.txt        # Daftar dependensi proyek
+├── catatan_uji.md          # Dokumentasi hasil pengujian
+├── KANBAN.md               # Papan Kanban pekerjaan proyek
+└── README.md               # Dokumentasi proyek
 ```
 
-*(File `.env` dan folder `.venv/` dibuat secara lokal di komputer masing-masing dan tidak dimasukkan ke Git.)*
+## Persyaratan
 
----
+- Python.
+- Koneksi internet untuk mengakses API LLM.
+- API key yang valid sesuai penyedia layanan LLM yang digunakan.
 
-## Prasyarat Instalasi
+## Instalasi
 
-1. **Python 3.10 atau lebih baru** terpasang dan tersedia di terminal (`python --version`).
-2. **Git** terpasang untuk mengelola dan menyinkronkan repository tim.
-3. **API Key LLM** aktif dari provider yang mendukung endpoint OpenAI-compatible Chat Completions (misalnya OpenAI, Groq, OpenRouter, atau endpoint kompatibel lainnya).
-
----
-
-## Panduan Cepat Setelah `git clone` (Untuk Anggota Kelompok)
-
-Supaya aman, file `.env` (API key) dan `.venv/` **tidak** diunggah ke GitHub. Setelah melakukan `git clone`, gunakan peluncur otomatis **`mulai.py`** agar tidak perlu menyiapkan `.venv` dan `pip install` secara manual:
+Buat lingkungan virtual:
 
 ```bash
-git clone https://github.com/akuuuel/Ekstraksi.AI.git
-cd Ekstraksi.AI
-python mulai.py
+python -m venv .venv
 ```
-
-Saat dijalankan pertama kali, `mulai.py` otomatis membuat `.venv`, menginstal `requirements.txt`, dan menyalin `.env.example` menjadi `.env`. Anda tinggal mengisi `LLM_API_KEY` di file `.env` lokal lalu jalankan ulang `python mulai.py`.
-
-<details>
-<summary>Atau langkah manual satu per satu (PowerShell / Git Bash)</summary>
 
 ### Windows PowerShell
+
+Aktifkan lingkungan virtual:
+
 ```powershell
-git clone https://github.com/akuuuel/Ekstraksi.AI.git
-cd Ekstraksi.AI
-python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+Instal dependensi:
+
+```powershell
 pip install -r requirements.txt
+```
+
+Jika file `.env` belum tersedia, buat dari template:
+
+```powershell
 Copy-Item .env.example .env
 ```
-*(Jika PowerShell memblokir aktivasi `.venv`, jalankan `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` sekali terlebih dahulu.)*
 
-### Git Bash
+Jika `.env` sudah tersedia dan berisi API key, jangan menyalinnya ulang agar konfigurasi tidak tertimpa.
+
+### Linux/macOS
+
+Aktifkan lingkungan virtual:
+
 ```bash
-git clone https://github.com/akuuuel/Ekstraksi.AI.git
-cd Ekstraksi.AI
-python -m venv .venv
-source .venv/Scripts/activate
+source .venv/bin/activate
+```
+
+Instal dependensi:
+
+```bash
 pip install -r requirements.txt
+```
+
+Jika file `.env` belum tersedia:
+
+```bash
 cp .env.example .env
 ```
 
-</details>
+## Konfigurasi API
 
-### Isi `.env` Lokal Sebelum Menjalankan Program
-Buka file `.env` yang baru dibuat, lalu isi `LLM_API_KEY` (minta key kelompok lewat chat pribadi atau buat API key gratis di `console.groq.com`, **jangan** lewat GitHub). Nilai default di `.env.example` sudah disesuaikan dengan konfigurasi Groq yang dipakai kelompok:
+Isi konfigurasi pada file `.env` lokal sesuai penyedia API yang digunakan:
 
 ```env
-LLM_API_KEY=isi_api_key_groq_anda_di_sini
+
+LLM_API_KEY=your_api_key_here
 LLM_BASE_URL=https://api.groq.com/openai/v1
 LLM_MODEL=openai/gpt-oss-20b
 LLM_TIMEOUT_SECONDS=30
 LLM_USE_JSON_MODE=true
+
 ```
 
-Setelah `.env` disimpan, langsung jalankan:
-```bash
-python mulai.py
-```
-*(Atau dengan `.venv` aktif: `python -m unittest discover -s tests -v` dan `python core.py`.)*
+Pastikan nama variabel dan nilai konfigurasi sesuai dengan kebutuhan `core.py` serta penyedia API yang digunakan.
 
----
+**Keamanan:**
 
-## Cara Clone Repository
+- Jangan memasukkan API key ke dalam kode program.
+- Jangan mengunggah atau melakukan commit file `.env`.
+- Jangan menampilkan API key dalam screenshot.
+- Pastikan `.env` tercantum di `.gitignore`.
 
-Jalankan perintah berikut untuk mengunduh repository tim:
+## Menjalankan Aplikasi Web (Sprint 2)
 
-```bash
-git clone https://github.com/akuuuel/Ekstraksi.AI.git
-cd Ekstraksi.AI
-```
+Pastikan lingkungan virtual sudah aktif dan dependensi sudah terinstal.
 
----
+Jalankan aplikasi dengan perintah:
 
-## Cara Membuat dan Mengaktifkan Virtual Environment
-
-Buat virtual environment `.venv` di folder root proyek:
-
-### Windows PowerShell
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-*(Jika PowerShell memblokir eksekusi skrip, jalankan `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` terlebih dahulu.)*
-
-### Windows Command Prompt (CMD)
-```cmd
-python -m venv .venv
-.venv\Scripts\activate.bat
+python -m streamlit run app.py
 ```
 
-### Linux / macOS
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
+Setelah aplikasi berjalan, buka alamat lokal berikut melalui browser:
+
+```text
+http://localhost:8501
 ```
 
----
+Masukkan pertanyaan layanan akademik pada kolom yang tersedia, kemudian klik tombol **Arahkan Layanan**.
 
-## Instalasi Dependensi
+Sistem akan menampilkan empat hasil klasifikasi:
 
-Pastikan virtual environment `.venv` sudah aktif, lalu jalankan:
+1. Topik Layanan.
+2. Kebutuhan Utama.
+3. Kelengkapan Informasi.
+4. Unit Tujuan.
 
-```bash
-pip install -r requirements.txt
-```
+Hasil JSON lengkap juga dapat dilihat melalui bagian **Lihat Hasil dalam Format JSON**.
 
----
+Untuk menghentikan aplikasi, tekan `Ctrl + C` pada terminal yang menjalankan Streamlit.
 
-## Konfigurasi Environment (`.env`)
+## Menjalankan CLI (Sprint 1)
 
-1. Salin `.env.example` menjadi `.env`:
-   - **Windows PowerShell:**
-     ```powershell
-     Copy-Item .env.example .env
-     ```
-   - **Windows CMD:**
-     ```cmd
-     copy .env.example .env
-     ```
-   - **Linux / macOS:**
-     ```bash
-     cp .env.example .env
-     ```
-
-2. Buka file `.env` di editor lokal Anda dan isi konfigurasi berikut (jangan pernah menuliskan API key asli ke `README.md`, kode sumber, atau chat):
-
-| Variabel | Wajib | Nilai Default Aman | Penjelasan |
-| --- | --- | --- | --- |
-| `LLM_API_KEY` | Ya | *(tidak ada — isi sendiri)* | API key rahasia dari provider LLM Anda. |
-| `LLM_BASE_URL` | Tidak | `https://api.openai.com/v1` | Base URL endpoint OpenAI-compatible (atau URL lengkap `/chat/completions`). |
-| `LLM_MODEL` | Tidak | `gpt-4o-mini` | Nama model yang tersedia pada provider pilihan Anda. |
-| `LLM_TIMEOUT_SECONDS` | Tidak | `30` | Batas waktu tunggu permintaan API dalam detik (harus `> 0`). |
-| `LLM_USE_JSON_MODE` | Tidak | `false` | Ubah ke `true` hanya jika provider/model mendukung `response_format={"type": "json_object"}`. |
-
----
-
-## Cara Menjalankan Program (`python core.py`)
-
-Dengan virtual environment aktif dan `.env` terisi, jalankan:
+Logika inti tetap dapat dijalankan melalui terminal:
 
 ```bash
 python core.py
 ```
 
-### Cara Memasukkan Catatan Multi-Baris di Terminal
-1. Ketik atau tempel (*paste*) teks catatan harian Anda di terminal.
-2. Untuk mengakhiri input dan mulai memproses:
-   - Tekan **Enter** pada baris kosong setelah baris terakhir catatan, **atau**
-   - Ketik `END` pada baris baru lalu tekan **Enter**, **atau**
-   - Tekan tombol EOF (`Ctrl+Z` lalu `Enter` di Windows, atau `Ctrl+D` di Linux/macOS).
-3. Program akan mengirim catatan ke API LLM dan menampilkan hasil JSON yang sudah divalidasi dengan `json.dumps(..., ensure_ascii=False, indent=2)`.
+Masukkan pertanyaan, lalu tekan Enter pada baris kosong atau ketik `END` untuk memproses.
 
----
+Contoh:
 
-## Cara Menggunakan `ekstraksi_catatan(catatan)` dari Modul Python Lain
-
-Fungsi publik `ekstraksi_catatan(catatan: str) -> dict` dapat diimpor langsung oleh modul lain (misalnya antarmuka Streamlit pada Sprint 2) tanpa memicu CLI:
-
-```python
-from core import CoreError, ekstraksi_catatan
-
-catatan = (
-    "Hari ini saya membuat halaman login menggunakan Laravel. "
-    "Saya mengalami kendala pada validasi form dan membutuhkan arahan pembimbing."
-)
-
-try:
-    hasil = ekstraksi_catatan(catatan)
-    print(hasil)
-except (CoreError, ValueError, TypeError) as err:
-    print(f"Terjadi kesalahan: {err}")
+```text
+Saya ingin tahu persyaratan pengambilan transkrip untuk melamar kerja.
 ```
 
----
+Fungsi klasifikasi juga dapat dipanggil langsung dari modul:
 
-## Cara Menjalankan Pengujian
+```python
+from core import klasifikasi_pertanyaan
 
-### 1. Pengujian Unit Otomatis (Non-API)
-Untuk memeriksa validasi input, konfigurasi, parsing/validasi JSON, dan penanganan error HTTP/jaringan (tanpa memanggil API nyata):
+hasil = klasifikasi_pertanyaan(
+    "Saya berencana cuti satu semester. Apa yang harus saya siapkan?"
+)
+
+print(hasil)
+```
+
+Alias fungsi berikut juga tersedia:
+
+```python
+analisis_tiket(pertanyaan)
+```
+
+## Pengujian
+
+### Pengujian lokal
+
+Jalankan pengujian lokal dengan perintah:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-### 2. Pengujian Manual End-to-End melalui API Nyata (`U1`–`U3`)
-Uji unit tidak menggantikan uji API nyata. Setelah `.env` diisi API key yang valid, jalankan `python core.py` untuk menguji tiga skenario wajib (`U1` Normal, `U2` Parsial, `U3` Ekstrem/Ambigu) dan catat keluaran JSON aktualnya ke [Lembar Tugas Proyek Sprint 1.pdf](Lembar%20Tugas%20Proyek%20Sprint%201.pdf).
+### Pengujian integrasi Sprint 2
 
----
+Pengujian antarmuka dan API dilakukan melalui aplikasi Streamlit.
 
-## Penanganan Error Umum
+| Kasus | Input atau tindakan | Hasil yang diperoleh |
+|---|---|---|
+| Input kosong | Klik Arahkan Layanan tanpa mengisi pertanyaan | Peringatan input kosong muncul |
+| Fakultas diketahui | Pertanyaan KRS dengan identitas Prodi STI dan FTI | Unit tujuan FTI berhasil direkomendasikan |
+| Fakultas tidak diketahui | Pertanyaan KRS tanpa menyebutkan fakultas atau prodi | Unit tujuan Tidak Diketahui |
 
-- **API key belum diisi / masih placeholder (`ConfigurationError`):**
-  Pastikan file `.env` sudah dibuat dari `.env.example` dan `LLM_API_KEY` berisi kunci aktif, bukan `your_api_key_here`.
-- **Autentikasi ditolak (`HTTP 401` / `403`):**
-  Periksa apakah `LLM_API_KEY` masih berlaku dan sesuai dengan `LLM_BASE_URL` provider yang digunakan.
-- **Permintaan timeout (`LLMAPIError`):**
-  Koneksi lambat atau server belum merespons dalam batas `LLM_TIMEOUT_SECONDS`. Naikkan nilai timeout (misalnya `45` atau `60`) dan periksa koneksi internet.
-- **Koneksi gagal (`ConnectionError`):**
-  Periksa koneksi jaringan lokal dan pastikan `LLM_BASE_URL` diawali `http://` atau `https://` serta ditulis dengan benar.
-- **Respons JSON tidak valid (`ResponseValidationError`):**
-  Model mengeluarkan teks di luar JSON murni, Markdown fence, kunci kurang/berlebih, atau nilai non-string. Coba ulangi atau gunakan model yang lebih patuh instruksi JSON (atau aktifkan `LLM_USE_JSON_MODE=true` jika didukung provider).
+Hasil pengujian dan catatan lebih lengkap disimpan dalam `catatan_uji.md`.
 
----
+## Keamanan dan Batasan Sistem
 
-## Peringatan Keamanan
+- Jangan melakukan commit terhadap `.env`.
+- Jangan melakukan commit terhadap `.venv`, `__pycache__`, atau rahasia lainnya.
+- Jalankan `git status` sebelum melakukan commit.
+- Sistem memberikan rekomendasi klasifikasi dan pengarahan awal.
+- Sistem tidak mengambil keputusan administratif.
+- Petugas akademik tetap bertanggung jawab memverifikasi informasi dan mengambil keputusan resmi.
 
-> **PERINGATAN:**
-> - **JANGAN PERNAH** mengunggah, melakukan `git add`, atau meng-commit file `.env` ke GitHub.
-> - **JANGAN PERNAH** menyalin API key asli ke `README.md`, `core.py`, commit message, chat, atau tangkapan layar (*screenshot*) pengumpulan tugas.
-> - Selalu jalankan `git status` sebelum `git commit` untuk memastikan hanya file aman yang akan direkam.
+## Status Pengembangan
+
+- **Sprint 1:** Pembangunan logika inti klasifikasi dan integrasi API LLM.
+- **Sprint 2:** Integrasi logika inti dengan antarmuka Streamlit serta pengujian fungsi utama.

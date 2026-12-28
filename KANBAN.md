@@ -1,47 +1,117 @@
-# Papan Kanban Sprint 1 — Kelompok 5 (MK230)
 
-Dokumen ini mencatat status aktual **10 kartu kerja Sprint 1** sesuai kolom wajib pada lembar kerja: **Backlog**, **To Do**, **In Progress**, **Review**, dan **Done**.
+# Papan Kanban Sprint 1 — Kelompok 2 (MK230)
 
-> **Aturan Status Jujur:** Kartu hanya dipindahkan ke **Done** setelah bukti teknis nyata (eksekusi lokal, unit test, dan/atau output API aktual) benar-benar dijalankan dan diperiksa.
+Papan Kanban ini menggunakan lima kolom wajib:
+Backlog, To Do, In Progress, Review, dan Done.
 
----
-
-## Ringkasan Papan Kanban
+## Ringkasan Kolom
 
 ### Backlog
-- *(Kosong — seluruh 10 kartu Sprint 1 sudah masuk antrean kerja aktif)*
+- Belum ada kartu pekerjaan baru.
 
 ### To Do
-- **Kartu 10:** Review DoD dan persiapan demo *(alur demo 3–5 menit sudah disiapkan di `PANDUAN_PENGISIAN_LEMBAR_KERJA.md`; tinggal melengkapi identitas anggota, screenshot final, dan mengisi PDF resmi)*
+- Melengkapi identitas anggota tim dan lembar bukti Sprint 1.
+- Menyiapkan screenshot terminal untuk U1–U3 dan status git.
+- Menyiapkan bahan dan alur demo mentoring selama 3–5 menit.
+- Memastikan lembar Definition of Done (DoD) siap diverifikasi dan ditandatangani ketua tim.
 
 ### In Progress
-- **Kartu 1:** Repository tim dan akses anggota *(repository GitHub `https://github.com/akuuuel/Ekstraksi.AI` pada branch `main` sudah aktif dan di-push; menunggu konfirmasi `git clone`/`git pull` dari seluruh anggota)*
-- **Kartu 4:** Keamanan kredensial *(`.env` lokal aman tanpa tercetak di output dan tidak di-commit; pastikan tampilan repo GitHub bersih tanpa `.env` serta screenshot bebas rahasia)*
+- Verifikasi akses repositori dan sinkronisasi git clone/git pull seluruh anggota.
+- Verifikasi keamanan kredensial dan memastikan .env tidak masuk ke riwayat Git.
+- Menyelesaikan bukti instalasi dependensi dan pengujian lokal.
 
 ### Review
-- **Kartu 3:** `.gitignore` dan `.env.example` *(file sudah dibuat tanpa API key asli dan ter-push ke `main`; tinggal konfirmasi `git status --ignored` oleh tim)*
-- **Kartu 6:** `SYSTEM_PROMPT` sesuai proposal *(`SYSTEM_PROMPT` sudah teruji pada `U1`–`U3`; dokumen Proposal UTS tidak tersedia di workspace sehingga tetap perlu dicocokkan tim bila dokumen tersedia)*
-- **Kartu 9:** `README.md` dan tiga kasus pengujian *(`U1`, `U2`, `U3` lulus via API nyata dan `16/16` unit test lulus; menunggu verifikasi clone/instalasi dari `README.md` oleh anggota tim lain)*
+- Meninjau kesesuaian SYSTEM_PROMPT dengan guardrails Kelompok 2.
+- Meninjau hasil tiga kasus uji U1, U2, dan U3 melalui API LLM nyata.
+- Meninjau instruksi instalasi dan penggunaan pada README.md.
+- Meninjau hasil parsing, validasi JSON, dan unit test lokal.
 
 ### Done
-- **Kartu 2:** Virtual environment dan dependensi *(`.venv` Python 3.14.4 aktif, `requests` & `python-dotenv` terpasang, dan `python -m unittest discover -s tests -v` lulus 16/16 dalam `0.016s`)*
-- **Kartu 5:** Arsitektur dan kontrak fungsi `core.py` *(`core.py` dapat diimpor bersih tanpa memicu CLI, CLI terbungkus di `if __name__ == "__main__":`, dan `python core.py` berjalan lancar)*
-- **Kartu 7:** Integrasi API LLM nyata dan timeout *(berhasil mengirim permintaan POST nyata ke endpoint OpenAI-compatible Groq dengan `timeout` eksplisit dan penanganan error HTTP 429/404 tanpa membocorkan API key)*
-- **Kartu 8:** Parsing serta validasi JSON *(`json.loads()`, validasi tepat 4 kunci wajib, dan `json.dumps` terverifikasi lulus pada 16 unit test maupun keluaran aktual `U1`, `U2`, dan `U3`)*
+- Konteks proyek telah disesuaikan menjadi klasifikasi FAQ dan pengarahan layanan akademik.
+- Skema JSON empat kunci wajib telah ditetapkan pada core.py.
+- Fungsi inti klasifikasi telah disiapkan dan dipisahkan dari antarmuka CLI.
 
+## 10 Kartu Kerja Sprint 1
+
+| No | Kartu Kerja | Status Saat Ini | Bukti yang Dibutuhkan |
+|---|---|---|---|
+| 1 | Repository tim dan akses anggota | In Progress | URL repository aktif dan bukti seluruh anggota berhasil clone/pull |
+| 2 | Virtual environment dan dependensi | Done* | .venv aktif dan instalasi requirements.txt berhasil |
+| 3 | .gitignore dan .env.example | Review | File template aman dan .env terabaikan oleh Git |
+| 4 | Keamanan kredensial | In Progress | Bukti .env tidak masuk Git maupun riwayat commit |
+| 5 | Kontrak fungsi core.py | Done | Fungsi klasifikasi dapat diimpor tanpa menjalankan CLI |
+| 6 | SYSTEM_PROMPT Kelompok 2 | Review | Prompt memuat skema, klasifikasi topik, anti-karangan, dan human-in-the-loop |
+| 7 | Integrasi API nyata dan timeout | Review | Pemanggilan API nyata berhasil serta timeout dan error handling tersedia |
+| 8 | Parsing serta validasi JSON | Review* | Empat kunci wajib tervalidasi dan unit test berhasil dijalankan |
+| 9 | README dan tiga kasus pengujian | Review | U1, U2, U3 terdokumentasi dengan hasil aktual dan screenshot |
+| 10 | Review DoD dan persiapan demo | To Do | DoD diverifikasi dan ditandatangani ketua tim serta demo siap |
+
+Catatan:
+- Status Done hanya diberikan setelah seluruh bukti pekerjaan diperiksa.
+- Kartu bertanda * perlu dikonfirmasi kembali berdasarkan hasil verifikasi aktual.
+- Perubahan status kartu harus mencerminkan bukti pekerjaan, bukan hanya pekerjaan yang sudah dimulai.
 ---
 
-## Detail 10 Kartu Kerja Sprint 1
+# Papan Kanban Sprint 2 — Kelompok 2 (MK230)
 
-| No | Kartu Kerja | Penanggung Jawab | Status Saat Ini | Bukti Penyelesaian & Kekurangan yang Tersisa |
-| --- | --- | --- | --- | --- |
-| 1 | Repository tim dan akses anggota | `Imran` (Ketua Tim) | **In Progress** | Repo GitHub `https://github.com/akuuuel/Ekstraksi.AI` (branch `main`, SHA-1) sudah aktif dan di-push; menunggu konfirmasi `git pull` seluruh anggota. |
-| 2 | Virtual environment dan dependensi | `Arsan Haqqani Ansari` | **Done** | `.venv` (Python 3.14.4) aktif, `requirements.txt` (`requests`, `python-dotenv`) terinstal, dan `python -m unittest discover -s tests -v` lulus (`Ran 16 tests in 0.016s - OK`). |
-| 3 | `.gitignore` dan `.env.example` | `Arsan Haqqani Ansari` | **Review** | File `.gitignore` dan `.env.example` sudah dibuat tanpa API key asli dan di-push ke `main`; menunggu pengecekan `git status --ignored` akhir. |
-| 4 | Keamanan kredensial | `Imran` (Ketua Tim) | **In Progress** | `.env` lokal aman dan tidak tercetak di terminal; tinggal memastikan repo GitHub & screenshot pengumpulan bebas dari `.env`/API key. |
-| 5 | Arsitektur dan kontrak fungsi `core.py` | `Imran` (Ketua Tim) | **Done** | `core.py` terpisah dari UI, fungsi `ekstraksi_catatan(catatan: str) -> dict` dapat diimpor tanpa memicu CLI (teruji di `unittest`), dan CLI berjalan normal di terminal. |
-| 6 | `SYSTEM_PROMPT` sesuai proposal | `Imran` (Ketua Tim) | **Review** | `SYSTEM_PROMPT` tertanam di `core.py` dan terbukti akurat pada `U1`–`U3`; dokumen Proposal UTS belum ada di workspace sehingga perlu dicek tim bila dokumen tersedia. |
-| 7 | Integrasi API LLM nyata dan timeout | `Arsan Haqqani Ansari` | **Done** | `call_llm_api()` mengirim HTTP POST nyata ke API LLM (`https://api.groq.com/openai/v1`) dengan `timeout` eksplisit serta menangani error HTTP 429/404 secara aman tanpa membocorkan key. |
-| 8 | Parsing serta validasi JSON | `Muhammad Taufan Qurrahman` | **Done** | `parse_and_validate_output()` dan `json.dumps` terverifikasi lulus 16/16 unit test serta menghasilkan JSON valid 4 atribut pada `U1`, `U2`, dan `U3`. |
-| 9 | `README.md` dan tiga kasus pengujian | `Muhammad Taufan Qurrahman` | **Review** | `README.md` (15 poin) selesai, `16/16` unit test lulus, dan `U1`–`U3` lulus di terminal dengan keluaran aktual tercatat di `PANDUAN_PENGISIAN_LEMBAR_KERJA.md`; tinggal verifikasi clone/instalasi oleh anggota tim. |
-| 10 | Review DoD dan persiapan demo | `Seluruh Anggota (Imran, Arsan, Taufan)` | **To Do** | Alur demo 3–5 menit sudah tersedia di `PANDUAN_PENGISIAN_LEMBAR_KERJA.md`; menunggu pengisian identitas anggota & hasil `U1`–`U3` ke PDF resmi serta screenshot terminal. |
+Sprint 2 berfokus pada integrasi logika inti `core.py` dengan antarmuka web menggunakan Streamlit. Logika klasifikasi dan pemanggilan API tetap berada di `core.py`, sedangkan `app.py` bertanggung jawab terhadap antarmuka pengguna.
+
+## Ringkasan Kolom Sprint 2
+
+### Backlog
+- Belum ada kartu pekerjaan tambahan yang dicatat.
+
+### To Do
+- Melakukan peer review bersama anggota kelompok.
+- Melengkapi dan menandatangani lembar Definition of Done (DoD) Sprint 2.
+- Menyiapkan screenshot aplikasi berhasil dijalankan dan screenshot peringatan input kosong.
+- Menyiapkan URL repository Git untuk pengumpulan tanpa menyertakan `.env`.
+- Menyiapkan bahan dan alur demonstrasi Sprint 2.
+
+### In Progress
+- Memverifikasi kembali kelulusan pengujian Sprint 1 U1–U3.
+- Memeriksa keamanan kredensial dan memastikan `.env` tidak masuk ke repository Git maupun riwayat commit.
+- Melakukan pengujian penanganan kesalahan ketika API gagal.
+- Memeriksa perilaku `st.session_state` ketika Streamlit melakukan rerun.
+
+### Review
+- Meninjau pemisahan tanggung jawab antara `core.py` dan `app.py`.
+- Meninjau penanganan proses loading dan pesan kesalahan pada antarmuka.
+- Meninjau pemetaan unit tujuan berdasarkan fakultas atau program studi mahasiswa.
+- Memverifikasi dokumentasi hasil pengujian Sprint 2.
+- Memeriksa kembali kesesuaian README dengan persyaratan Sprint 1 dan Sprint 2.
+
+### Done
+- Dependensi Streamlit ditambahkan ke `requirements.txt` dan berhasil diinstal.
+- Aplikasi `app.py` berhasil mengimpor fungsi `klasifikasi_pertanyaan()` dari `core.py`.
+- Aplikasi Streamlit berhasil dijalankan pada localhost.
+- Tampilan judul, deskripsi, sidebar, input pertanyaan, dan tombol Arahkan Layanan berhasil dibuat.
+- Empat atribut hasil klasifikasi berhasil ditampilkan.
+- Validasi input kosong berhasil menampilkan peringatan.
+- Pengujian klasifikasi dengan fakultas diketahui berhasil merekomendasikan unit FTI.
+- Pengujian klasifikasi tanpa informasi fakultas berhasil menghasilkan unit tujuan Tidak Diketahui.
+- README.md diperbarui untuk menjelaskan penggunaan aplikasi Streamlit.
+- Catatan pengujian Sprint 2 ditambahkan ke `catatan_uji.md`.
+
+## 10 Kartu Kerja Sprint 2
+
+| No | Kartu Kerja | Status Saat Ini | Bukti yang Dibutuhkan |
+|---|---|---|---|
+| 1 | Penambahan dependensi Streamlit | Done | Streamlit berhasil diinstal dan versinya terverifikasi |
+| 2 | Integrasi fungsi core.py ke app.py | Done | Aplikasi berhasil memanggil fungsi klasifikasi dari core.py |
+| 3 | Pembuatan layout antarmuka Streamlit | Done | Screenshot halaman aplikasi |
+| 4 | Tampilan empat atribut klasifikasi | Done | Screenshot hasil klasifikasi |
+| 5 | Validasi input kosong | Done | Bukti peringatan input kosong |
+| 6 | Loading, session state, dan error handling | Review | Pemeriksaan kode dan pengujian perilaku rerun serta kegagalan API |
+| 7 | Pemetaan unit tujuan berdasarkan fakultas | Done | Hasil uji fakultas diketahui dan tidak diketahui |
+| 8 | Dokumentasi README dan catatan pengujian | Done | README.md dan catatan_uji.md |
+| 9 | Verifikasi prasyarat Sprint 1 dan keamanan Git | In Progress | Bukti U1–U3, unit test, `.env` aman, dan status Git |
+| 10 | Peer review, DoD, dan persiapan demonstrasi | To Do | Form peer review, DoD bertanda tangan, dan bahan demo |
+
+## Catatan Status Sprint 2
+
+- Status Done menunjukkan pekerjaan implementasi atau pengujian awal telah berhasil dilakukan.
+- Status Review berarti pekerjaan telah dibuat tetapi masih memerlukan pemeriksaan atau pengujian lanjutan.
+- Status In Progress berarti masih ada bukti atau verifikasi yang harus diselesaikan.
+- Status To Do berarti pekerjaan belum dilaksanakan.
+- Sprint 2 belum dinyatakan selesai secara keseluruhan sebelum seluruh persyaratan DoD dan bukti pengumpulan diverifikasi.

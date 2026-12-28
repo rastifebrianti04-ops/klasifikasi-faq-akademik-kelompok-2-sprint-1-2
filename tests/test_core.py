@@ -24,21 +24,22 @@ class TestCoreModuleContract(unittest.TestCase):
     """Memastikan kontrak publik dan prompt tertanam tersedia saat diimpor."""
 
     def test_public_contract_and_system_prompt_available(self) -> None:
-        self.assertTrue(callable(core.ekstraksi_catatan))
-        self.assertIn("aktivitas_utama", core.SYSTEM_PROMPT)
-        self.assertIn("hambatan_ditemui", core.SYSTEM_PROMPT)
-        self.assertIn("rencana_berikutnya", core.SYSTEM_PROMPT)
-        self.assertIn("perlu_bantuan_pembimbing", core.SYSTEM_PROMPT)
+        self.assertTrue(callable(core.klasifikasi_pertanyaan))
+        self.assertTrue(callable(core.analisis_tiket))
+        self.assertIn("topik_layanan", core.SYSTEM_PROMPT)
+        self.assertIn("kebutuhan_utama", core.SYSTEM_PROMPT)
+        self.assertIn("kelengkapan_informasi", core.SYSTEM_PROMPT)
+        self.assertIn("unit_tujuan", core.SYSTEM_PROMPT)
         self.assertIn("Tidak Diketahui", core.SYSTEM_PROMPT)
 
-    def test_empty_or_invalid_note_rejected_before_api(self) -> None:
+    def test_empty_or_invalid_question_rejected_before_api(self) -> None:
         with patch.object(core, "load_llm_config") as mock_config:
             with self.assertRaises(ValueError):
-                core.ekstraksi_catatan("")
+                core.klasifikasi_pertanyaan("")
             with self.assertRaises(ValueError):
-                core.ekstraksi_catatan("   \n\t  ")
+                core.klasifikasi_pertanyaan("   \n\t  ")
             with self.assertRaises(TypeError):
-                core.ekstraksi_catatan(123)  # type: ignore[arg-type]
+                core.klasifikasi_pertanyaan(123)  # type: ignore[arg-type]
             mock_config.assert_not_called()
 
 
@@ -97,12 +98,12 @@ class TestPromptAndUrlBuilders(unittest.TestCase):
     """Menguji penyusunan pesan prompt dan URL endpoint."""
 
     def test_build_messages_separates_system_and_user(self) -> None:
-        messages = core.build_messages("  Hari ini membuat endpoint API.  ")
+        messages = core.build_messages("  Saya ingin tahu cara mengurus transkrip.  ")
         self.assertEqual(len(messages), 2)
         self.assertEqual(messages[0]["role"], "system")
         self.assertEqual(messages[0]["content"], core.SYSTEM_PROMPT)
         self.assertEqual(messages[1]["role"], "user")
-        self.assertEqual(messages[1]["content"], "Hari ini membuat endpoint API.")
+        self.assertEqual(messages[1]["content"], "Saya ingin tahu cara mengurus transkrip.")
 
     def test_build_chat_completions_url(self) -> None:
         self.assertEqual(
@@ -121,39 +122,39 @@ class TestResponseParsingAndValidation(unittest.TestCase):
     def test_valid_json_parsed_cleanly(self) -> None:
         raw = json.dumps(
             {
-                "aktivitas_utama": "Membuat halaman login dengan Laravel",
-                "hambatan_ditemui": "Belum memahami aturan validasi form",
-                "rencana_berikutnya": "Memperbaiki validasi dan menguji login",
-                "perlu_bantuan_pembimbing": "Ya — membutuhkan arahan terkait validasi Laravel",
+                "topik_layanan": "KRS",
+                "kebutuhan_utama": "Menanyakan prosedur perubahan mata kuliah",
+                "kelengkapan_informasi": "Parsial",
+                "unit_tujuan": "Bagian Akademik",
             },
             ensure_ascii=False,
         )
         result = core.parse_and_validate_output(raw)
         self.assertEqual(tuple(result.keys()), core.REQUIRED_KEYS)
         self.assertEqual(
-            result["aktivitas_utama"],
-            "Membuat halaman login dengan Laravel",
+            result["topik_layanan"],
+            "KRS",
         )
 
     def test_empty_string_and_null_normalized_to_tidak_diketahui(self) -> None:
         raw = json.dumps(
             {
-                "aktivitas_utama": "Membantu desain dashboard di Figma",
-                "hambatan_ditemui": "   ",
-                "rencana_berikutnya": None,
-                "perlu_bantuan_pembimbing": "",
+                "topik_layanan": "Surat Keterangan",
+                "kebutuhan_utama": "   ",
+                "kelengkapan_informasi": None,
+                "unit_tujuan": "",
             }
         )
         result = core.parse_and_validate_output(raw)
-        self.assertEqual(result["hambatan_ditemui"], "Tidak Diketahui")
-        self.assertEqual(result["rencana_berikutnya"], "Tidak Diketahui")
-        self.assertEqual(result["perlu_bantuan_pembimbing"], "Tidak Diketahui")
+        self.assertEqual(result["kebutuhan_utama"], "Tidak Diketahui")
+        self.assertEqual(result["kelengkapan_informasi"], "Tidak Diketahui")
+        self.assertEqual(result["unit_tujuan"], "Tidak Diketahui")
 
     def test_rejects_markdown_fences_and_extra_prose(self) -> None:
         fenced = (
             "```json\n"
-            '{"aktivitas_utama": "A", "hambatan_ditemui": "B", '
-            '"rencana_berikutnya": "C", "perlu_bantuan_pembimbing": "Tidak"}\n'
+            '{"topik_layanan": "KRS", "kebutuhan_utama": "A", '
+            '"kelengkapan_informasi": "Lengkap", "unit_tujuan": "Bagian Akademik"}\n'
             "```"
         )
         with self.assertRaises(core.ResponseValidationError):
@@ -161,8 +162,8 @@ class TestResponseParsingAndValidation(unittest.TestCase):
 
         with_prose = (
             "Berikut hasilnya:\n"
-            '{"aktivitas_utama": "A", "hambatan_ditemui": "B", '
-            '"rencana_berikutnya": "C", "perlu_bantuan_pembimbing": "Tidak"}'
+            '{"topik_layanan": "KRS", "kebutuhan_utama": "A", '
+            '"kelengkapan_informasi": "Lengkap", "unit_tujuan": "Bagian Akademik"}'
         )
         with self.assertRaises(core.ResponseValidationError):
             core.parse_and_validate_output(with_prose)
@@ -173,9 +174,9 @@ class TestResponseParsingAndValidation(unittest.TestCase):
 
         missing_key = json.dumps(
             {
-                "aktivitas_utama": "A",
-                "hambatan_ditemui": "B",
-                "rencana_berikutnya": "C",
+                "topik_layanan": "KRS",
+                "kebutuhan_utama": "A",
+                "kelengkapan_informasi": "Parsial",
             }
         )
         with self.assertRaises(core.ResponseValidationError):
@@ -183,10 +184,10 @@ class TestResponseParsingAndValidation(unittest.TestCase):
 
         extra_key = json.dumps(
             {
-                "aktivitas_utama": "A",
-                "hambatan_ditemui": "B",
-                "rencana_berikutnya": "C",
-                "perlu_bantuan_pembimbing": "Tidak",
+                "topik_layanan": "KRS",
+                "kebutuhan_utama": "A",
+                "kelengkapan_informasi": "Lengkap",
+                "unit_tujuan": "Bagian Akademik",
                 "tambahan": "Tidak boleh ada",
             }
         )
@@ -195,10 +196,10 @@ class TestResponseParsingAndValidation(unittest.TestCase):
 
         non_string_val = json.dumps(
             {
-                "aktivitas_utama": ["A"],
-                "hambatan_ditemui": "B",
-                "rencana_berikutnya": "C",
-                "perlu_bantuan_pembimbing": "Tidak",
+                "topik_layanan": ["KRS"],
+                "kebutuhan_utama": "A",
+                "kelengkapan_informasi": "Lengkap",
+                "unit_tujuan": "Bagian Akademik",
             }
         )
         with self.assertRaises(core.ResponseValidationError):
@@ -230,7 +231,7 @@ class TestApiErrorHandlingAndCliInput(unittest.TestCase):
             "timeout": 15.0,
             "use_json_mode": False,
         }
-        self.messages = core.build_messages("Membuat modul core.py.")
+        self.messages = core.build_messages("Bagaimana cara mengurus transkrip?")
 
     def test_timeout_and_connection_error(self) -> None:
         with patch("core.requests.post", side_effect=requests.Timeout("timed out")):
