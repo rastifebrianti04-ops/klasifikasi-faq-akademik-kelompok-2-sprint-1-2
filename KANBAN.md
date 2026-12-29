@@ -62,10 +62,8 @@ Sprint 2 berfokus pada integrasi logika inti `core.py` dengan antarmuka web meng
 - Belum ada kartu pekerjaan tambahan yang dicatat.
 
 ### To Do
-- Melakukan peer review bersama anggota kelompok.
 - Melengkapi dan menandatangani lembar Definition of Done (DoD) Sprint 2.
 - Menyiapkan screenshot aplikasi berhasil dijalankan dan screenshot peringatan input kosong.
-- Menyiapkan URL repository Git untuk pengumpulan tanpa menyertakan `.env`.
 - Menyiapkan bahan dan alur demonstrasi Sprint 2.
 
 ### In Progress
@@ -92,6 +90,8 @@ Sprint 2 berfokus pada integrasi logika inti `core.py` dengan antarmuka web meng
 - Pengujian klasifikasi tanpa informasi fakultas berhasil menghasilkan unit tujuan Tidak Diketahui.
 - README.md diperbarui untuk menjelaskan penggunaan aplikasi Streamlit.
 - Catatan pengujian Sprint 2 ditambahkan ke `catatan_uji.md`.
+- Peer review internal telah dilaksanakan bersama anggota kelompok dan tabel Bagian C telah diisi.
+- Repository GitHub untuk pengumpulan Sprint 2 telah dibuat dan dapat diakses oleh anggota kelompok.
 
 ## 10 Kartu Kerja Sprint 2
 
@@ -106,7 +106,7 @@ Sprint 2 berfokus pada integrasi logika inti `core.py` dengan antarmuka web meng
 | 7 | Pemetaan unit tujuan berdasarkan fakultas | Done | Hasil uji fakultas diketahui dan tidak diketahui |
 | 8 | Dokumentasi README dan catatan pengujian | Done | README.md dan catatan_uji.md |
 | 9 | Verifikasi prasyarat Sprint 1 dan keamanan Git | In Progress | Bukti U1–U3, unit test, `.env` aman, dan status Git |
-| 10 | Peer review, DoD, dan persiapan demonstrasi | To Do | Form peer review, DoD bertanda tangan, dan bahan demo |
+| 10 | Peer review, DoD, dan persiapan demonstrasi | In Progress | Form peer review, DoD bertanda tangan, dan bahan demo |
 
 ## Catatan Status Sprint 2
 
